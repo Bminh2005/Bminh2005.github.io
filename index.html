@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 5 – Food and Drink Game</title>
+<style>
+:root{--bg:#f4f8fd;--card:#fff;--tx:#1b2a41;--mut:#5b6b82;--pri:#1f7ae0;--ok:#1e9e5a;--bad:#d64545;--bd:#cfe0f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a29;--card:#18263a;--tx:#e8eef7;--mut:#9fb0c7;--pri:#5aa2f5;--bd:#2c405c}}
+:root[data-theme="dark"]{--bg:#101a29;--card:#18263a;--tx:#e8eef7;--mut:#9fb0c7;--pri:#5aa2f5;--bd:#2c405c}
+html{color-scheme:light dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;max-width:960px;margin:auto}
+h1{font-size:1.3rem;margin:4px 0 10px;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px}
+button:hover{border-color:var(--pri)}
+.tabs button{flex:1;font-weight:700}.tabs .on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.teams{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.team{flex:1;min-width:120px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;text-align:center}
+.team b{display:block;font-size:.85rem;color:var(--mut)}.team span{font-size:1.6rem;font-weight:800}
+.team button{padding:2px 10px;margin:0 2px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.tile{font-size:1.9rem;padding:10px 4px;text-align:center}.tile small{display:block;font-size:.7rem;color:var(--mut)}
+.tile.done{opacity:.35}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:10px}
+.big{font-size:3.2rem;text-align:center}.sent{font-size:1.25rem;text-align:center;margin:8px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{padding:12px;font-size:1.05rem}
+.opts .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opts .bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);border:1px dashed var(--bd)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;justify-content:center}
+.mut{color:var(--mut);font-size:.85rem;text-align:center}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+</style></head><body>
+<h1>🍜 Unit 5 – Food and Drink: Class Game</h1>
+<div class="tabs"><button id="t1" class="on">Part 1 · Vocabulary</button><button id="t2">Part 2 · Grammar</button></div>
+<div class="teams" id="teams"></div>
+<div id="main"></div>
+<script>
+const V=[
+["🥧","apple pie","bánh táo","Would you like a slice of ___?"],
+["🍜","beef noodle soup","phở bò","___ is a famous Vietnamese dish."],
+["🍲","eel soup","súp lươn","We often have ___ for breakfast in Nghe An."],
+["🍘","fried tofu","đậu phụ rán","I love ___ with rice and tomato."],
+["🥦","fried vegetables","rau xào","___ are healthy and delicious."],
+["🍳","omelette","trứng tráng","I had an ___ for breakfast."],
+["🥞","pancake","bánh kếp","She made ten ___ for the party."],
+["🥓","pork","thịt lợn","My favorite food is ___."],
+["🍚","rice","cơm","We eat ___ three times a day."],
+["🍗","roast chicken","gà quay","___ is usually served with rice and vegetables."],
+["🌯","spring roll","chả giò","Spring rolls and fried tofu are common appetizers. I love ___!"],
+["🍞","toast","bánh mì nướng","I like milk with my ___."],
+["🍵","green tea","trà xanh","We always drink ___ after meals."],
+["🧃","juice","nước ép","I love fresh orange ___."],
+["🍋","lemonade","nước chanh","___ is a popular drink in hot weather."],
+["💧","mineral water","nước khoáng","I drink two litres of ___ every day."],
+["🍎","apple","táo","I need an ___ for the pie."],
+["🥩","beef","thịt bò","Pho is made with noodles and ___."],
+["🧈","butter","bơ","Cook the eggs with ___ in a pan."],
+["🐔","chicken","thịt gà","I prefer boneless ___."],
+["🥚","egg","trứng","Crack an ___ into the bowl."],
+["🐟","fish","cá","___ is good for health."],
+["🫙","fish sauce","nước mắm","Vietnamese food often uses ___ for flavor."],
+["🌾","flour","bột mì","We need 500 grams of ___ for pancakes."],
+["🥛","milk","sữa","I need 250 millilitres of ___."],
+["🧅","onion","hành tây","Cut the ___ into thin slices."],
+["⚫","pepper","hạt tiêu","Add salt and ___ to the soup."],
+["📖","recipe","công thức nấu ăn","I follow my grandmother's ___."],
+["🧂","salt","muối","Add one teaspoon of ___."],
+["🦐","shrimp","tôm","___ is a kind of seafood."],
+["🍬","sugar","đường","Two tablespoons of ___, please."],
+["🍅","tomato","cà chua","Cut the ___ into thin slices for the salad."],
+["⚖️","gram","gam","We need 200 ___ (g) of flour."],
+["🏋️","kilo","kilôgam","Buy one ___ (kg) of beef."],
+["🧴","litre","lít","Pour one ___ (l) of water into the pot."],
+["🧪","millilitre","mililít","Add 300 ___ (ml) of milk."],
+["🥄","tablespoon","thìa canh","Add 2 ___ (tbsp) of fish sauce."],
+["☕","teaspoon","thìa cà phê","Add 1 ___ (tsp) of salt."],
+["♨️","boil","đun sôi","First, ___ the water, then add the tea leaves."],
+["🦴","boneless","không xương","___ chicken is easier to eat."],
+["🥣","bowl","bát","We use a ___ to eat soup."],
+["🫕","broth","nước dùng","The ___ for pho is cooked for many hours."],
+["🕐","mealtime","giờ ăn","What do you want for ___?"],
+["🔪","slice","lát mỏng","Cut the cucumber into thin ___s."],
+["🥘","stewing","sự hầm/ninh","___ is cooking meat slowly in liquid."],
+["👅","taste","hương vị","This apple pie has a wonderful sweet ___."]];
+// [question, options, answer index, Vietnamese explanation]
+const G=[
+["Rice is a(n) ___ noun.",["countable","uncountable","plural","singular"],1,"Rice không đếm trực tiếp → danh từ không đếm được."],
+["I need ___ apple.",["some","a","an","many"],2,"apple bắt đầu bằng nguyên âm → an + danh từ đếm được số ít."],
+["We need ___ flour to make the omelette.",["some","a few","many","a"],0,"flour không đếm được → some (khẳng định)."],
+["Would you like ___ green tea?",["any","many","some","a few"],2,"Lời mời/đề nghị → dùng some."],
+["There isn't ___ milk left in the fridge.",["many","any","some","a few"],1,"Câu phủ định → any."],
+["We don't have ___ eggs.",["any","some","much","a"],0,"Phủ định + danh từ đếm được số nhiều → any."],
+["Are there ___ bananas?",["some","a","any","much"],2,"Câu hỏi thông thường → any."],
+["Can I have ___ lemonade, please?",["many","some","any","a few"],1,"Lời xin/đề nghị → some."],
+["There are ___ eggs in the bowl.",["a lot of","much","a","any"],0,"Khẳng định, đếm được số nhiều → a lot of/lots of."],
+["She drinks ___ water every day.",["many","a lot of","a few","an"],1,"water không đếm được → a lot of (không dùng many)."],
+["I don't add ___ sugar to my tea.",["lots of","a lot","many","a few"],0,"lots of dùng được với cả hai loại danh từ; 'a lot' phải có 'of'."],
+["How ___ eggs do we need?",["much","many","some","any"],1,"eggs đếm được → How many."],
+["How ___ water do you drink daily?",["many","much","any","few"],1,"water không đếm được → How much."],
+["How ___ is a bowl of beef noodle soup? – It's 30,000 dong.",["many","much","some","often"],1,"Hỏi giá → How much."],
+["Which is UNCOUNTABLE?",["pancake","tomato","fish sauce","spring roll"],2,"fish sauce không đếm trực tiếp (a bottle of fish sauce)."],
+["Which is COUNTABLE?",["milk","sugar","onion","butter"],2,"one onion, two onions → đếm được."],
+["Which sentence is correct?",["How many water do you drink?","How much water do you drink?","How many milk is there?","How much eggs do we need?"],1,"water không đếm được → How much."],
+["Which sentence is correct?",["I need a milk.","She needs much eggs.","We have lots of sugar.","There are a lot rice."],2,"lots of sugar ✔. Sửa: some milk / many eggs / a lot of rice."],
+["We need 200 ___ of flour.",["litres","grams","bowls","glasses"],1,"gram dùng cho trọng lượng nhỏ."],
+["She drinks two ___ of water daily.",["grams","teaspoons","litres","kilos"],2,"litre dùng cho chất lỏng (lớn)."],
+["Add one ___ of salt.",["litre","kilo","teaspoon","bottle"],2,"teaspoon (tsp) dùng cho gia vị."],
+["I'd like a ___ of beef noodle soup.",["bowl","glass","slice","piece"],0,"a bowl of soup/rice/noodles."],
+["Can I have a ___ of lemonade?",["bowl","glass","slice","kilo"],1,"a glass of water/juice/milk/lemonade."],
+["I'd like a ___ of apple pie.",["cup","bottle","slice","glass"],2,"a slice of bread/apple pie."],
+["Chicken (thịt gà) is ___, but 'three chickens in the yard' is ___.",["countable / uncountable","uncountable / countable","countable / countable","uncountable / uncountable"],1,"chicken = thịt → không đếm được; chicken = con gà → đếm được."]];
+const cat=["Countable/Uncountable","Countable/Uncountable","Some/Any","Some/Any","Some/Any","Some/Any","Some/Any","Some/Any","A lot of/Lots of","A lot of/Lots of","A lot of/Lots of","How much/How many","How much/How many","How much/How many","Review","Review","Review","Review","Measurements","Measurements","Measurements","Containers","Containers","Containers","Special case"];
+const sc=[0,0,0,0],tn=["Team 1","Team 2","Team 3","Team 4"];
+let tab=1,used=new Set(),gi=0,gorder=[...G.keys()].sort(()=>Math.random()-.5),cur=null,ans=false;
+const $=id=>document.getElementById(id);
+function teams(){$("teams").innerHTML=sc.map((s,i)=>`<div class="team"><b>${tn[i]}</b><span>${s}</span><br><button onclick="pt(${i},1)">+1</button><button onclick="pt(${i},-1)">−1</button></div>`).join("")}
+function pt(i,d){sc[i]+=d;teams()}
+function sh(a){return [...a].sort(()=>Math.random()-.5)}
+function vocab(){
+ let h=`<p class="mut">Bấm vào ô bất kỳ → cả lớp đoán từ còn thiếu → chọn đáp án → cộng điểm cho đội. (${used.size}/${V.length} từ đã chơi)</p><div class="board">`;
+ V.forEach((v,i)=>h+=`<button class="tile ${used.has(i)?"done":""}" onclick="vq(${i})">${v[0]}<small>${i+1}</small></button>`);
+ h+=`</div><div class="row"><button onclick="vq(-1)">🎲 Ngẫu nhiên</button><button onclick="used.clear();vocab()">↺ Chơi lại</button></div><div id="qa"></div>`;
+ $("main").innerHTML=h}
+function vq(i){
+ if(i<0){const r=V.map((_,k)=>k).filter(k=>!used.has(k));if(!r.length){return alert("Đã chơi hết! Bấm Chơi lại.")}i=r[Math.floor(Math.random()*r.length)]}
+ used.add(i);cur=i;const v=V[i];
+ const grp=i<12?[0,12]:i<16?[12,16]:i<32?[16,32]:i<38?[32,38]:[38,46];
+ let pool=V.slice(grp[0],grp[1]).map(x=>x[1]).filter(x=>x!==v[1]);
+ const o=sh([v[1],...sh(pool).slice(0,3)]);
+ $("qa").innerHTML=`<div class="q"><div class="big">${v[0]}</div><div class="sent">${v[3].replace("___","<b>_____</b>")}</div><div class="opts">${o.map(x=>`<button onclick="vans(this,'${x}')">${x}</button>`).join("")}</div><div id="ex"></div></div>`;
+ $("qa").scrollIntoView({behavior:"smooth"})}
+function vans(b,x){
+ const v=V[cur],bs=[...b.parentNode.children];
+ bs.forEach(k=>{k.disabled=true;if(k.textContent===v[1])k.classList.add("ok")});
+ if(x!==v[1])b.classList.add("bad");
+ $("ex").innerHTML=`<div class="exp">✅ <b>${v[1]}</b> = ${v[2]}<br>${v[3].replace("___","<b>"+v[1]+"</b>")}<div class="row">${tn.map((t,i)=>`<button onclick="pt(${i},1);this.disabled=true">+1 ${t}</button>`).join("")}<button onclick="vq(-1)">Câu tiếp ➜</button></div></div>`;
+ document.querySelectorAll(".tile")[cur].classList.add("done")}
+function gram(){
+ if(gi>=G.length){$("main").innerHTML=`<div class="q"><div class="sent">🏆 Hết ${G.length} câu! Xem bảng điểm phía trên.</div><div class="row"><button onclick="gi=0;gorder=sh([...G.keys()]);gram()">↺ Chơi lại</button></div></div>`;return}
+ const g=G[gorder[gi]],c=cat[gorder[gi]];ans=false;
+ $("main").innerHTML=`<p class="mut">Câu ${gi+1}/${G.length} · ${c}</p><div class="q"><div class="sent"><b>${g[0]}</b></div><div class="opts">${g[1].map((x,k)=>`<button onclick="gans(this,${k})">${x}</button>`).join("")}</div><div id="ex"></div></div>`}
+function gans(b,k){
+ const g=G[gorder[gi]],bs=[...b.parentNode.children];
+ bs.forEach((e,j)=>{e.disabled=true;if(j===g[2])e.classList.add("ok")});
+ if(k!==g[2])b.classList.add("bad");
+ $("ex").innerHTML=`<div class="exp">💡 ${g[3]}<div class="row">${tn.map((t,i)=>`<button onclick="pt(${i},1);this.disabled=true">+1 ${t}</button>`).join("")}<button onclick="gi++;gram()">Câu tiếp ➜</button></div></div>`}
+function sw(n){tab=n;$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";n==1?vocab():gram()}
+$("t1").onclick=()=>sw(1);$("t2").onclick=()=>sw(2);
+teams();vocab();
+</script></body></html>
