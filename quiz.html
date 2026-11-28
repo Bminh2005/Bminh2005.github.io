@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Show Tiếng Anh 6 - Unit 5: Natural Wonders of Vietnam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Stage Spotlights */
+    .spotlight-left {
+      position: fixed;
+      top: -15%;
+      left: -10%;
+      width: 55vw;
+      height: 75vh;
+      background: conic-gradient(from 120deg at 20% 0%, transparent 0deg, rgba(56, 189, 248, 0.14) 25deg, transparent 50deg);
+      pointer-events: none;
+      z-index: 0;
+      animation: swayLeft 8s ease-in-out infinite alternate;
+    }
+
+    .spotlight-right {
+      position: fixed;
+      top: -15%;
+      right: -10%;
+      width: 55vw;
+      height: 75vh;
+      background: conic-gradient(from 200deg at 80% 0%, transparent 0deg, rgba(250, 204, 21, 0.12) 25deg, transparent 50deg);
+      pointer-events: none;
+      z-index: 0;
+      animation: swayRight 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayLeft {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(8deg); }
+    }
+
+    @keyframes swayRight {
+      0% { transform: rotate(6deg); }
+      100% { transform: rotate(-8deg); }
+    }
+
+    /* TV Quiz Show Diamond / Hex Option Card */
+    .quiz-option {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 2px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.95) 0%, rgba(30, 27, 75, 0.98) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .quiz-option.selected-pending {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.6);
+    }
+
+    .quiz-option.correct {
+      border-color: #22c55e !important;
+      background: linear-gradient(135deg, #15803d 0%, #14532d 100%) !important;
+      box-shadow: 0 0 25px rgba(34, 197, 94, 0.65) !important;
+      animation: pulseSuccess 0.5s ease;
+    }
+
+    .quiz-option.wrong {
+      border-color: #ef4444 !important;
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%) !important;
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.6) !important;
+      animation: shakeWrong 0.4s ease;
+    }
+
+    .quiz-option.eliminated {
+      opacity: 0.22;
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+
+    @keyframes pulseSuccess {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .question-box {
+      background: linear-gradient(180deg, rgba(30, 27, 75, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.18), inset 0 0 20px rgba(99, 102, 241, 0.15);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(to right, #fde047, #f59e0b, #fef08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lifeline-btn {
+      background: radial-gradient(circle at top, #312e81, #1e1b4b);
+      border: 2px solid #6366f1;
+      transition: all 0.2s ease;
+    }
+
+    .lifeline-btn:hover:not(:disabled) {
+      border-color: #fbbf24;
+      transform: scale(1.06);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
+    }
+
+    .lifeline-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      filter: grayscale(1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-amber-400 selection:text-slate-950">
+  <div class="spotlight-left"></div>
+  <div class="spotlight-right"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
+
+    <!-- Top Studio Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 backdrop-blur-md border border-indigo-500/30 rounded-2xl px-4 py-3 shadow-xl mb-5">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 flex items-center justify-center shadow-lg shadow-amber-500/30 text-slate-950 font-black text-xl">
+          🏆
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">English 6 • Global Success</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-black tracking-tight gold-gradient-text">
+            QUIZ SHOW: NATURAL WONDERS
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Study Handbook Button -->
+        <button onclick="openHandbookModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/40 text-indigo-100 text-xs sm:text-sm font-semibold transition">
+          <span>📖</span>
+          <span class="hidden sm:inline">Sổ Tay Lý Thuyết</span>
+          <span class="sm:hidden">Lý Thuyết</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 transition" title="Bật/Tắt âm thanh">
+          🔊
+        </button>
+
+        <!-- Home Button -->
+        <button id="header-home-btn" onclick="goHome()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold transition">
+          🏠 Trang chủ
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: HOME / LOBBY ==================== -->
+    <main id="screen-home" class="flex-1 flex flex-col justify-center items-center text-center py-4">
+      <div class="max-w-3xl w-full bg-slate-900/75 backdrop-blur-lg border-2 border-indigo-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-bold mb-4">
+          <span>🎙️</span> CHÀO MỪNG ĐẾN VỚI TRƯỜNG QUAY UNIT 5!
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-black leading-tight mb-4">
+          CHINH PHỤC <span class="gold-gradient-text">100 CÂU HỎI</span><br />
+          NATURAL WONDERS OF VIETNAM
+        </h2>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
+          Ôn tập toàn diện kiến thức <strong>Lớp 6 - Unit 5</strong> qua gameshow kịch tính! Bao gồm <span class="text-amber-300 font-bold">60 câu hỏi lý thuyết ngữ pháp</span> (Danh từ đếm được/không đếm được, <em>Many, Much, A few, A little, Some</em>, từ đồng nghĩa) và <span class="text-sky-300 font-bold">40 câu từ vựng chủ đề kỳ quan & du lịch</span> từ dễ đến khó.
+        </p>
+
+        <!-- Stats Badges -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto mb-8">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-3">
+            <div class="text-xl sm:text-2xl font-black text-amber-400">100</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 font-medium">Câu hỏi chuẩn bài</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-3">
+            <div class="text-xl sm:text-2xl font-black text-sky-400">60%</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 font-medium">Trọng tâm Lý thuyết</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-3">
+            <div class="text-xl sm:text-2xl font-black text-emerald-400">3</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 font-medium">Quyền trợ giúp VIP</div>
+          </div>
+        </div>
+
+        <!-- Primary Action: Full 100 Questions -->
+        <div class="mb-6">
+          <button onclick="startQuizMode('full')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-base sm:text-lg shadow-xl shadow-orange-500/30 transform hover:scale-105 transition flex items-center justify-center gap-3 mx-auto">
+            <span>🚀</span>
+            <span>BẮT ĐẦU THỬ THÁCH 100 CÂU (TỪ DỄ ĐẾN KHÓ)</span>
+          </button>
+        </div>
+
+        <!-- Stage Selectors -->
+        <div class="text-left">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">Hoặc luyện tập theo từng chặng thi đấu:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="startQuizMode('stage1')" class="p-3.5 rounded-2xl bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/40 text-left transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-emerald-400">CHẶNG 1 • DỄ</span>
+                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Câu 1–25</span>
+              </div>
+              <div class="font-bold text-sm text-white group-hover:text-emerald-200">Khởi Động Cơ Bản</div>
+              <div class="text-xs text-slate-400 mt-1">Từ vựng nền tảng & nhận biết danh từ</div>
+            </button>
+
+            <button onclick="startQuizMode('stage2')" class="p-3.5 rounded-2xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-500/40 text-left transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-sky-400">CHẶNG 2 • TRUNG BÌNH</span>
+                <span class="text-xs bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full">Câu 26–60</span>
+              </div>
+              <div class="font-bold text-sm text-white group-hover:text-sky-200">Vượt Chướng Ngại Vật</div>
+              <div class="text-xs text-slate-400 mt-1">Lý thuyết Many, Much, A few, A little, Some</div>
+            </button>
+
+            <button onclick="startQuizMode('stage3')" class="p-3.5 rounded-2xl bg-purple-950/60 hover:bg-purple-900/70 border border-purple-500/40 text-left transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-purple-400">CHẶNG 3 • KHÁ</span>
+                <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded-full">Câu 61–85</span>
+              </div>
+              <div class="font-bold text-sm text-white group-hover:text-purple-200">Tăng Tốc Từ Vựng</div>
+              <div class="text-xs text-slate-400 mt-1">Đồ dùng dã ngoại, y tế & từ đồng nghĩa</div>
+            </button>
+
+            <button onclick="startQuizMode('stage4')" class="p-3.5 rounded-2xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-left transition group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-rose-400">CHẶNG 4 • KHÓ</span>
+                <span class="text-xs bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Câu 86–100</span>
+              </div>
+              <div class="font-bold text-sm text-white group-hover:text-rose-200">Về Đích Đỉnh Cao</div>
+              <div class="text-xs text-slate-400 mt-1">Bẫy ngữ pháp & vận dụng tổng hợp</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 2: QUIZ STAGE ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col justify-between gap-4">
+
+      <!-- Top HUD: Progress, Score, Streak, Lifelines -->
+      <div class="bg-slate-900/85 backdrop-blur-md border border-indigo-500/35 rounded-2xl p-3 sm:p-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <!-- Question Counter & Difficulty -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-q-number" class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-black text-sm sm:text-base shadow">
+              Câu 1 / 100
+            </span>
+            <span id="hud-difficulty" class="px-2.5 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wide bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              Mức: Dễ
+            </span>
+            <span id="hud-category" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-sky-300 border border-slate-700">
+              Lý thuyết
+            </span>
+          </div>
+
+          <!-- Score & Streak -->
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 bg-slate-800/90 border border-amber-500/30 px-3 py-1 rounded-xl">
+              <span class="text-amber-400 text-sm">🔥</span>
+              <span class="text-xs text-slate-400">Chuỗi đúng:</span>
+              <span id="hud-streak" class="font-black text-amber-300 text-sm">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border border-amber-400/50 px-3.5 py-1 rounded-xl">
+              <span class="text-amber-300 text-sm">💎</span>
+              <span id="hud-score" class="font-black text-amber-300 text-sm sm:text-base">0 điểm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+          <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-amber-400 transition-all duration-300" style="width: 1%"></div>
+        </div>
+
+        <!-- Lifelines Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Quyền trợ giúp:</span>
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button id="life-5050" onclick="useLifeline5050()" class="lifeline-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-1.5" title="Loại bỏ 2 phương án sai">
+              <span>✂️</span> 50:50
+            </button>
+            <button id="life-mc" onclick="useLifelineMC()" class="lifeline-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-sky-300 flex items-center gap-1.5" title="MC gợi ý quy tắc hoặc nghĩa từ">
+              <span>🎙️</span> Hỏi MC
+            </button>
+            <button id="life-audience" onclick="useLifelineAudience()" class="lifeline-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-300 flex items-center gap-1.5" title="Xem tỷ lệ bình chọn từ trường quay">
+              <span>📊</span> Khán giả
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MC Hint / Audience Poll Dynamic Panel (Hidden by default) -->
+      <div id="lifeline-panel" class="hidden bg-indigo-950/90 border-2 border-amber-400/60 rounded-2xl p-4 shadow-xl animate-fade-in">
+        <div id="lifeline-panel-content"></div>
+      </div>
+
+      <!-- Question Stage Box -->
+      <div class="question-box rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
+        <div class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold mb-3" id="q-subtag">
+          CÂU HỎI TRÊN SÂN KHẤU
+        </div>
+        <h3 id="question-text" class="text-lg sm:text-2xl md:text-[26px] font-bold text-white leading-snug">
+          Đang tải câu hỏi...
+        </h3>
+      </div>
+
+      <!-- 4 Answer Options Grid -->
+      <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Instant Feedback & Explanation Card -->
+      <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border-2 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div id="feedback-title" class="font-black text-base sm:text-lg flex items-center gap-2"></div>
+            <p id="feedback-explanation" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+          </div>
+          <button id="next-question-btn" onclick="nextQuestion()" class="shrink-0 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition transform hover:scale-105 flex items-center justify-center gap-2">
+            <span>Câu tiếp theo</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SCREEN 3: FINAL RESULTS & REVIEW ==================== -->
+    <section id="screen-result" class="hidden flex-1 flex flex-col items-center justify-center py-4">
+      <div class="max-w-4xl w-full bg-slate-900/85 backdrop-blur-lg border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="text-center mb-6">
+          <div id="result-trophy" class="text-6xl mb-3">🏆</div>
+          <h2 id="result-title" class="text-2xl sm:text-4xl font-black gold-gradient-text mb-2">
+            CHÚC MỪNG HOÀN THÀNH PHẦN THI!
+          </h2>
+          <p id="result-subtitle" class="text-slate-300 text-sm sm:text-base">
+            Bạn đã xuất sắc vượt qua thử thách Unit 5: Natural Wonders of Vietnam!
+          </p>
+        </div>
+
+        <!-- Score Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 text-center">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Tổng điểm</div>
+            <div id="res-score" class="text-2xl font-black text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 text-center">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Số câu đúng</div>
+            <div id="res-correct" class="text-2xl font-black text-emerald-400">0/100</div>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 text-center">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Tỷ lệ chính xác</div>
+            <div id="res-accuracy" class="text-2xl font-black text-sky-400">0%</div>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 text-center">
+            <div class="text-xs text-slate-400 font-semibold mb-1">Chuỗi đúng dài nhất</div>
+            <div id="res-best-streak" class="text-2xl font-black text-purple-400">0</div>
+          </div>
+        </div>
+
+        <!-- Mistake Review Section -->
+        <div id="mistakes-container" class="mb-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-300 mb-3 flex items-center gap-2">
+            <span>📝</span>
+            <span>Sổ Tay Ghi Nhớ Các Câu Cần Ôn Lại (<span id="mistake-count">0</span> câu)</span>
+          </h3>
+          <div id="mistakes-list" class="max-h-72 overflow-y-auto space-y-3 pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="retry-mistakes-btn" onclick="retryMistakes()" class="hidden px-6 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm sm:text-base shadow-lg transition">
+            🔁 Luyện lại các câu làm sai
+          </button>
+          <button onclick="restartCurrentMode()" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg transition">
+            🔄 Chơi lại chặng này
+          </button>
+          <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-lg transition">
+            🏠 Về màn hình chính
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODAL: STUDY HANDBOOK (LÝ THUYẾT & TỪ VỰNG) ==================== -->
+  <div id="handbook-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-slate-900 border-2 border-indigo-500/50 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 bg-slate-800/90 border-b border-slate-700">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📚</span>
+          <h3 class="font-black text-base sm:text-lg text-amber-300">TỔNG HỢP LÝ THUYẾT & TỪ VỰNG UNIT 5</h3>
+        </div>
+        <button onclick="closeHandbookModal()" class="w-9 h-9 rounded-xl bg-slate-700 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm text-slate-200">
+        <!-- Grammar Block -->
+        <div class="bg-indigo-950/50 border border-indigo-500/40 rounded-2xl p-4 space-y-3">
+          <h4 class="font-black text-sky-300 text-base">1. NGỮ PHÁP TRỌNG TÂM (60% ĐỀ THI)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <div class="font-bold text-emerald-400 mb-1">✅ Danh từ đếm được (Countable nouns)</div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Đếm được bằng số: <em>two cats, three books, four people...</em><br/>
+                • <strong>Số ít (1):</strong> <em>a book, an actor, a pen...</em><br/>
+                • <strong>Số nhiều (≥ 2):</strong> <em>books, pens, people...</em>
+              </p>
+            </div>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <div class="font-bold text-rose-400 mb-1">🚫 Danh từ không đếm được (Uncountable nouns)</div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Không đếm bằng số, <strong>không có dạng số nhiều</strong>:<br/>
+                • Chất lỏng: <em>water, milk, juice</em><br/>
+                • Chung/Đồ ăn: <em>bread, food, chocolate, rice, salt, sugar, butter</em><br/>
+                • Khái niệm: <em>money, time, information, news</em>
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 p-3 rounded-xl border border-amber-500/30 space-y-1.5 text-xs sm:text-sm">
+            <div><strong class="text-amber-300">• Many (nhiều):</strong> + Danh từ đếm được số nhiều (<em>many interesting books</em>).</div>
+            <div><strong class="text-amber-300">• Much (nhiều):</strong> + Danh từ không đếm được (<em>much money</em>).</div>
+            <div><strong class="text-amber-300">• A few (một ít, một vài):</strong> + Danh từ đếm được số nhiều (<em>a few books</em>).</div>
+            <div><strong class="text-amber-300">• A little (một ít, một chút):</strong> + Danh từ không đếm được (<em>a little money</em>).</div>
+            <div><strong class="text-amber-300">• Some (một vài):</strong> Dùng cho <strong>cả 2 loại danh từ</strong> trong câu <strong>khẳng định</strong>, câu <strong>lời mời / xin xỏ</strong> (<em>I buy some books... / Can you give me some water?</em>).</div>
+          </div>
+        </div>
+
+        <!-- Vocabulary Block -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-4">
+          <h4 class="font-black text-amber-300 text-base mb-3">2. TOÀN BỘ TỪ VỰNG UNIT 5 (38 TỪ & CỤM TỪ)</h4>
+          <div id="handbook-vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND SYNTHESIZER (NO EXTERNAL AUDIO URLS NEEDED)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playClickSound() {
+      playTone(520, 'sine', 0.08, 0, 0.1);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.14, 0, 0.18);    // C5
+      playTone(659.25, 'triangle', 0.14, 0.1, 0.18);  // E5
+      playTone(783.99, 'triangle', 0.16, 0.2, 0.18);  // G5
+      playTone(1046.50, 'triangle', 0.35, 0.3, 0.22); // C6
+    }
+
+    function playWrongSound() {
+      playTone(220, 'sawtooth', 0.22, 0, 0.16);
+      playTone(175, 'sawtooth', 0.35, 0.18, 0.18);
+    }
+
+    function playLifelineSound() {
+      playTone(440, 'sine', 0.1, 0, 0.14);
+      playTone(880, 'sine', 0.25, 0.08, 0.16);
+    }
+
+    function playFanfareSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = [0, 0.12, 0.24, 0.36, 0.52, 0.66];
+      notes.forEach((n, idx) => playTone(n, 'triangle', 0.25, times[idx], 0.2));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playClickSound();
+    }
+
+    // =========================================================================
+    // 2. COMPLETE VOCABULARY REFERENCE LIST (FOR HANDBOOK MODAL)
+    // =========================================================================
+    const VOCAB_HANDBOOK = [
+      ["Natural (adj)", "thiên nhiên"],
+      ["Wonder (n)", "kỳ quan"],
+      ["Natural wonder", "kỳ quan thiên nhiên"],
+      ["Welcome to", "chào mừng đến"],
+      ["Geography", "địa lý"],
+      ["Know", "biết"],
+      ["Scenery", "phong cảnh"],
+      ["Knock", "gõ"],
+      ["Man-made", "nhân tạo"],
+      ["Waterfall", "thác nước"],
+      ["Cave", "hang động"],
+      ["Desert", "sa mạc"],
+      ["Sleeping bag", "túi ngủ"],
+      ["Backpack", "cái balo, cặp sách"],
+      ["Compass", "la bàn"],
+      ["Scissors", "cái kéo"],
+      ["Lost", "bị lạc"],
+      ["Hurt", "bị thương"],
+      ["Attic", "gác mái"],
+      ["Crowded = Populous", "đông đúc"],
+      ["Drug store = Pharmacy", "hiệu thuốc"],
+      ["Medicine", "thuốc"],
+      ["Take medicine", "uống thuốc"],
+      ["Rock", "hòn đá"],
+      ["Plaster", "băng gâu"],
+      ["Torch", "đèn, đuốc"],
+      ["Penknife", "dao nhỏ bỏ túi, dao nhíp"],
+      ["Binoculars", "ống nhòm"],
+      ["Toiletries", "đồ dùng vệ sinh"],
+      ["Money belt", "túi đeo bụng"],
+      ["First-aid kit", "hộp sơ cứu"],
+      ["Guidebook", "sách hướng dẫn"],
+      ["Passport", "hộ chiếu"],
+      ["Insect repellent", "thuốc diệt côn trùng"],
+      ["Camera case", "hộp đựng camera"],
+      ["Walking booth / boots", "ủng đi bộ"],
+      ["Painkiller", "thuốc giảm đau"]
+    ];
+
+    function renderHandbook() {
+      const grid = document.getElementById('handbook-vocab-grid');
+      grid.innerHTML = VOCAB_HANDBOOK.map(([en, vi]) => `
+        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <span class="font-bold text-sky-300">${en}</span>
+          <span class="text-slate-300 text-right">${vi}</span>
+        </div>
+      `).join('');
+    }
+
+    function openHandbookModal() {
+      playClickSound();
+      document.getElementById('handbook-modal').classList.remove('hidden');
+    }
+
+    function closeHandbookModal() {
+      playClickSound();
+      document.getElementById('handbook-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. 100 UNIQUE QUIZ QUESTIONS (60 THEORY/GRAMMAR + 40 VOCABULARY)
+    //    Ordered progressively from Easy (1-25) -> Medium (26-60) -> Hard (61-85) -> Boss (86-100)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // ==================== STAGE 1: CÂU 1 - 25 (MỨC DỄ - KHỞI ĐỘNG) ====================
+      {
+        id: 1, level: "Dễ", type: "Từ vựng",
+        q: "Từ tiếng Anh nào sau đây có nghĩa là 'kỳ quan thiên nhiên'?",
+        options: ["Natural wonder", "Man-made wonder", "Geography", "Scenery"],
+        ans: 0,
+        hint: "Ghép tính từ 'natural' (thiên nhiên) với danh từ 'wonder' (kỳ quan).",
+        exp: "'Natural wonder' có nghĩa là 'kỳ quan thiên nhiên' (Natural = thiên nhiên, Wonder = kỳ quan)."
+      },
+      {
+        id: 2, level: "Dễ", type: "Lý thuyết",
+        q: "Trong tiếng Anh, 'Countable noun' là gì?",
+        options: ["Danh từ không đếm được", "Danh từ đếm được", "Tính từ chỉ màu sắc", "Động từ chỉ hành động"],
+        ans: 1,
+        hint: "Count nghĩa là 'đếm'.",
+        exp: "Countable noun là Danh từ đếm được: là danh từ chỉ người hoặc vật mà đếm được bằng chữ số (two cats, three books...)."
+      },
+      {
+        id: 3, level: "Dễ", type: "Từ vựng",
+        q: "Từ 'Waterfall' trong Unit 5 có nghĩa tiếng Việt là gì?",
+        options: ["Hang động", "Sa mạc", "Thác nước", "Hòn đá"],
+        ans: 2,
+        hint: "'Water' là nước, 'fall' là rơi xuống.",
+        exp: "'Waterfall' nghĩa là 'thác nước' (ví dụ: Ban Gioc Waterfall)."
+      },
+      {
+        id: 4, level: "Dễ", type: "Lý thuyết",
+        q: "Danh từ nào sau đây là DANH TỪ ĐẾM ĐƯỢC (Countable noun)?",
+        options: ["Water", "Milk", "Book", "Rice"],
+        ans: 2,
+        hint: "Bạn có thể đếm '1 quyển sách, 2 quyển sách' bằng chữ số.",
+        exp: "'Book' là danh từ đếm được (a book, three books). Còn water, milk, rice là danh từ không đếm được."
+      },
+      {
+        id: 5, level: "Dễ", type: "Từ vựng",
+        q: "Nghĩa của từ 'Cave' là gì?",
+        options: ["Gác mái", "Hang động", "Sa mạc", "Hiệu thuốc"],
+        ans: 1,
+        hint: "Ví dụ nổi tiếng ở Việt Nam: Phong Nha Cave, Son Doong Cave.",
+        exp: "'Cave' có nghĩa là 'hang động'."
+      },
+      {
+        id: 6, level: "Dễ", type: "Lý thuyết",
+        q: "Danh từ nào sau đây là DANH TỪ KHÔNG ĐẾM ĐƯỢC (Uncountable noun)?",
+        options: ["Cat", "Pen", "Water", "Actor"],
+        ans: 2,
+        hint: "Chất lỏng không thể đếm trực tiếp bằng chữ số.",
+        exp: "'Water' (nước) là chất lỏng nên là danh từ không đếm được."
+      },
+      {
+        id: 7, level: "Dễ", type: "Từ vựng",
+        q: "Từ 'Desert' có nghĩa tiếng Việt là gì?",
+        options: ["Sa mạc", "Thác nước", "Phong cảnh", "La bàn"],
+        ans: 0,
+        hint: "Nơi rất khô cằn, nhiều cát và ít mưa.",
+        exp: "'Desert' có nghĩa là 'sa mạc'."
+      },
+      {
+        id: 8, level: "Dễ", type: "Lý thuyết",
+        q: "Từ 'Many' (nhiều) được dùng với loại danh từ nào?",
+        options: ["Danh từ không đếm được", "Danh từ đếm được số nhiều", "Danh từ số ít chỉ có 1", "Tất cả động từ"],
+        ans: 1,
+        hint: "Ví dụ trong bài: 'I see many interesting books in the bookstore.'",
+        exp: "'Many' (nhiều) chỉ dùng cho danh từ đếm được ở dạng số nhiều (từ 2 trở lên)."
+      },
+      {
+        id: 9, level: "Dễ", type: "Từ vựng",
+        q: "'Welcome to Vietnam!' có nghĩa là gì?",
+        options: ["Tạm biệt Việt Nam!", "Chào mừng đến với Việt Nam!", "Tôi biết Việt Nam!", "Việt Nam thật đông đúc!"],
+        ans: 1,
+        hint: "'Welcome to' là lời chào đón khách đến thăm.",
+        exp: "'Welcome to' = chào mừng đến."
+      },
+      {
+        id: 10, level: "Dễ", type: "Lý thuyết",
+        q: "Từ 'Much' (nhiều) được dùng với loại danh từ nào?",
+        options: ["Danh từ không đếm được", "Danh từ đếm được số nhiều", "Danh từ chỉ người đếm được", "Danh từ có đuôi -s"],
+        ans: 0,
+        hint: "Ví dụ: 'My father puts much money in the bank.'",
+        exp: "'Much' (nhiều) chỉ dùng cho danh từ không đếm được (như money, water, time...)."
+      },
+      {
+        id: 11, level: "Dễ", type: "Từ vựng",
+        q: "Môn học 'Geography' có nghĩa tiếng Việt là gì?",
+        options: ["Lịch sử", "Địa lý", "Toán học", "Khoa học"],
+        ans: 1,
+        hint: "Môn học nghiên cứu về núi sông, hang động, sa mạc, bản đồ...",
+        exp: "'Geography' = môn Địa lý."
+      },
+      {
+        id: 12, level: "Dễ", type: "Lý thuyết",
+        q: "Danh từ số ít là danh từ chỉ số lượng bao nhiêu?",
+        options: ["Chỉ có 1", "Từ 2 trở lên", "Không thể đếm được", "Bằng 0"],
+        ans: 0,
+        hint: "Ví dụ: a book, an actor, a pen.",
+        exp: "Danh từ số ít chỉ có 1 (ví dụ: a book, an actor, a pen)."
+      },
+      {
+        id: 13, level: "Dễ", type: "Từ vựng",
+        q: "'Scenery' có nghĩa tiếng Việt là gì?",
+        options: ["Nhân tạo", "Phong cảnh", "Bị lạc", "Hòn đá"],
+        ans: 1,
+        hint: "Cảnh đẹp thiên nhiên ở Hạ Long Bay hay Sa Pa.",
+        exp: "'Scenery' = phong cảnh."
+      },
+      {
+        id: 14, level: "Dễ", type: "Lý thuyết",
+        q: "Cụm từ 'A few' có nghĩa là gì và dùng với danh từ nào?",
+        options: ["Nhiều + không đếm được", "Một ít, một vài + danh từ đếm được", "Một chút + không đếm được", "Rất nhiều + danh từ số ít"],
+        ans: 1,
+        hint: "Ví dụ: 'I have a few books.'",
+        exp: "'A few' nghĩa là 'một ít, một vài', dùng cho danh từ đếm được số nhiều."
+      },
+      {
+        id: 15, level: "Dễ", type: "Từ vựng",
+        q: "Từ nào trái nghĩa với 'Natural' (thiên nhiên) và có nghĩa là 'nhân tạo'?",
+        options: ["Man-made", "Crowded", "Populous", "Lost"],
+        ans: 0,
+        hint: "'Man' là con người, 'made' là làm ra.",
+        exp: "'Man-made' = nhân tạo (do con người tạo ra)."
+      },
+      {
+        id: 16, level: "Dễ", type: "Lý thuyết",
+        q: "Cụm từ 'A little' có nghĩa là gì và dùng với danh từ nào?",
+        options: ["Một ít, một chút + danh từ không đếm được", "Một vài + danh từ đếm được", "Nhiều + danh từ đếm được", "Nhiều + danh từ không đếm được"],
+        ans: 0,
+        hint: "Ví dụ: 'I have a little money.'",
+        exp: "'A little' nghĩa là 'một ít, một chút', dùng cho danh từ không đếm được."
+      },
+      {
+        id: 17, level: "Dễ", type: "Từ vựng",
+        q: "Động từ 'Know' có nghĩa là gì?",
+        options: ["Gõ", "Biết", "Bị thương", "Bị lạc"],
+        ans: 1,
+        hint: "Âm 'k' ở đầu là âm câm, đọc giống 'no'.",
+        exp: "'Know' = biết."
+      },
+      {
+        id: 18, level: "Dễ", type: "Lý thuyết",
+        q: "Nhóm từ nào sau đây toàn là DANH TỪ KHÔNG ĐẾM ĐƯỢC (chất lỏng)?",
+        options: ["water, milk, juice", "cat, book, pen", "apple, orange, banana", "rock, cave, waterfall"],
+        ans: 0,
+        hint: "Nước, sữa, nước ép đều là chất lỏng.",
+        exp: "Theo lý thuyết: Chất lỏng (water, milk, juice,...) là danh từ không đếm được."
+      },
+      {
+        id: 19, level: "Dễ", type: "Từ vựng",
+        q: "Động từ 'Knock' có nghĩa tiếng Việt là gì?",
+        options: ["Gõ (cửa)", "Biết", "Chào mừng", "Uống thuốc"],
+        ans: 0,
+        hint: "Hành động gõ tay lên cửa trước khi vào phòng.",
+        exp: "'Knock' = gõ."
+      },
+      {
+        id: 20, level: "Dễ", type: "Lý thuyết",
+        q: "Từ 'Some' (một vài) dùng được cho loại danh từ nào?",
+        options: ["Chỉ danh từ đếm được", "Chỉ danh từ không đếm được", "Cả danh từ đếm được và không đếm được", "Không dùng cho danh từ nào"],
+        ans: 2,
+        hint: "Có thể nói 'some books' và cũng có thể nói 'some water'.",
+        exp: "'Some' dùng cho cả danh từ đếm được và danh từ không đếm được."
+      },
+      {
+        id: 21, level: "Dễ", type: "Từ vựng",
+        q: "'Backpack' là vật dụng nào sau đây?",
+        options: ["Túi ngủ", "Cái balo, cặp sách", "La bàn", "Cái kéo"],
+        ans: 1,
+        hint: "Vật bạn đeo sau lưng ('back') khi đi học hoặc đi leo núi.",
+        exp: "'Backpack' = cái balo, cặp sách."
+      },
+      {
+        id: 22, level: "Dễ", type: "Lý thuyết",
+        q: "Điền từ thích hợp: 'I have _____ books.' (Tôi có một vài quyển sách)",
+        options: ["a little", "a few", "much", "an"],
+        ans: 1,
+        hint: "'books' là danh từ đếm được số nhiều.",
+        exp: "Dùng 'a few' (một vài) trước danh từ đếm được số nhiều 'books'."
+      },
+      {
+        id: 23, level: "Dễ", type: "Từ vựng",
+        q: "'Sleeping bag' dùng để làm gì và có nghĩa là gì?",
+        options: ["Túi ngủ", "Túi đeo bụng", "Hộp sơ cứu", "Hộp đựng camera"],
+        ans: 0,
+        hint: "'Sleeping' = ngủ, 'bag' = cái túi.",
+        exp: "'Sleeping bag' = túi ngủ (rất cần thiết khi cắm trại qua đêm)."
+      },
+      {
+        id: 24, level: "Dễ", type: "Lý thuyết",
+        q: "Điền từ thích hợp: 'I have _____ money.' (Tôi có một ít tiền)",
+        options: ["a few", "many", "a little", "two"],
+        ans: 2,
+        hint: "'money' (tiền) trong tiếng Anh là danh từ không đếm được.",
+        exp: "'Money' là danh từ không đếm được nên ta dùng 'a little' (một ít, một chút)."
+      },
+      {
+        id: 25, level: "Dễ", type: "Từ vựng",
+        q: "Vật dụng nào giúp xác định phương hướng Đông, Tây, Nam, Bắc?",
+        options: ["Scissors", "Compass", "Plaster", "Attic"],
+        ans: 1,
+        hint: "Tiếng Việt gọi là 'la bàn'.",
+        exp: "'Compass' = la bàn."
+      },
+
+      // ==================== STAGE 2: CÂU 26 - 60 (MỨC TRUNG BÌNH - LÝ THUYẾT NGỮ PHÁP) ====================
+      {
+        id: 26, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn đáp án đúng: 'My father puts _____ money in the bank.'",
+        options: ["many", "much", "a few", "three"],
+        ans: 1,
+        hint: "Câu ví dụ chuẩn trong bài học! 'money' là danh từ không đếm được.",
+        exp: "'Money' là danh từ không đếm được nên dùng 'much' (nhiều)."
+      },
+      {
+        id: 27, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn đáp án đúng: 'I see _____ interesting books in the bookstore.'",
+        options: ["much", "a little", "many", "an"],
+        ans: 2,
+        hint: "'books' là danh từ đếm được số nhiều.",
+        exp: "Dùng 'many' trước danh từ đếm được số nhiều 'interesting books'."
+      },
+      {
+        id: 28, level: "Trung bình", type: "Lý thuyết",
+        q: "Trong các từ sau, từ nào là từ đồng nghĩa với 'Crowded' (đông đúc)?",
+        options: ["Populous", "Pharmacy", "Natural", "Man-made"],
+        ans: 0,
+        hint: "Crowded = ? = đông đúc.",
+        exp: "Theo ghi chú bài học: Crowded = Populous = đông đúc."
+      },
+      {
+        id: 29, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ nào sau đây đồng nghĩa với 'Drug store' (hiệu thuốc)?",
+        options: ["Attic", "Pharmacy", "Scenery", "Desert"],
+        ans: 1,
+        hint: "Drug store = ? = hiệu thuốc.",
+        exp: "Theo ghi chú bài học: Drug store = Pharmacy = hiệu thuốc."
+      },
+      {
+        id: 30, level: "Trung bình", type: "Lý thuyết",
+        q: "Danh từ nào dưới đây thuộc nhóm DANH TỪ KHÔNG ĐẾM ĐƯỢC?",
+        options: ["Bread", "Cat", "Pen", "Book"],
+        ans: 0,
+        hint: "Bánh mì (bread) và thức ăn (food) được xếp vào danh từ chỉ chung chung, không đếm được.",
+        exp: "'Bread' (bánh mì) là danh từ không đếm được trong tiếng Anh."
+      },
+      {
+        id: 31, level: "Trung bình", type: "Lý thuyết",
+        q: "Trong tiếng Anh, cụm từ 'uống thuốc' được viết như thế nào?",
+        options: ["Drink medicine", "Eat medicine", "Take medicine", "Knock medicine"],
+        ans: 2,
+        hint: "Người bản xứ không dùng 'drink' mà dùng động từ 'take'.",
+        exp: "Theo bài học: Medicine = thuốc; Take medicine = uống thuốc."
+      },
+      {
+        id: 32, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ 'Some' thường được dùng trong loại câu nào sau đây?",
+        options: ["Chỉ dùng trong câu phủ định", "Câu khẳng định, câu lời mời, xin xỏ", "Chỉ dùng khi hỏi số lượng bao nhiêu", "Chỉ dùng trước danh từ số ít"],
+        ans: 1,
+        hint: "Xem lại quy tắc dùng 'Some' trong bài học.",
+        exp: "'Some' dùng trong câu khẳng định (I buy some books...) và câu lời mời, xin xỏ (Can you give me some water?)."
+      },
+      {
+        id: 33, level: "Trung bình", type: "Lý thuyết",
+        q: "Hoàn thành câu xin xỏ lịch sự sau: 'Can you give me _____ water?'",
+        options: ["many", "a few", "some", "two"],
+        ans: 2,
+        hint: "Câu lời mời/xin xỏ dùng 'some' ngay cả khi đó là câu hỏi!",
+        exp: "Trong câu xin xỏ/lời mời (Can you give me...), ta dùng 'some' với danh từ không đếm được 'water'."
+      },
+      {
+        id: 34, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ 'Information' (thông tin) thuộc loại danh từ nào?",
+        options: ["Danh từ đếm được số ít", "Danh từ đếm được số nhiều", "Danh từ không đếm được", "Tính từ"],
+        ans: 2,
+        hint: "Không bao giờ thêm 's' vào sau 'information'.",
+        exp: "'Information' (thông tin) là danh từ không đếm được, không có dạng số nhiều."
+      },
+      {
+        id: 35, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ 'News' (tin tức) tuy có chữ 's' ở cuối nhưng thuộc loại danh từ nào?",
+        options: ["Danh từ đếm được số nhiều", "Danh từ không đếm được", "Danh từ chỉ người", "Động từ"],
+        ans: 1,
+        hint: "Đây là danh từ đặc biệt được liệt kê trong nhóm không đếm được cùng với money, time, information.",
+        exp: "'News' (tin tức) là danh từ không đếm được, không có dạng số nhiều."
+      },
+      {
+        id: 36, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ 'Natural' thuộc từ loại nào trong câu 'Natural wonder'?",
+        options: ["Danh từ (n)", "Tính từ (adj)", "Động từ (v)", "Giới từ (prep)"],
+        ans: 1,
+        hint: "Trong bài ghi: Natural (adj) = thiên nhiên.",
+        exp: "'Natural' là tính từ (adj) bổ nghĩa cho danh từ 'wonder' (n)."
+      },
+      {
+        id: 37, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ 'Wonder' trong cụm 'Natural wonder' thuộc từ loại nào?",
+        options: ["Tính từ (adj)", "Danh từ (n)", "Trạng từ (adv)", "Liên từ (conj)"],
+        ans: 1,
+        hint: "Trong bài ghi: Wonder (n) = kỳ quan.",
+        exp: "'Wonder' ở đây là danh từ (n) có nghĩa là 'kỳ quan'."
+      },
+      {
+        id: 38, level: "Trung bình", type: "Lý thuyết",
+        q: "Nhóm từ nào sau đây gồm toàn DANH TỪ KHÔNG ĐẾM ĐƯỢC?",
+        options: ["salt, sugar, butter", "cat, actor, pen", "waterfall, cave, desert", "rock, torch, compass"],
+        ans: 0,
+        hint: "Muối, đường, bơ đều không đếm trực tiếp bằng chữ số được.",
+        exp: "Theo lý thuyết: chocolate, rice, salt (muối), sugar (đường), butter (bơ) là danh từ không đếm được."
+      },
+      {
+        id: 39, level: "Trung bình", type: "Lý thuyết",
+        q: "Đặc điểm nào sau đây ĐÚNG về Danh từ không đếm được (Uncountable noun)?",
+        options: ["Luôn thêm -s hoặc -es ở cuối", "Đếm được bằng số 1, 2, 3", "Không đếm được bằng số, không có dạng số nhiều", "Luôn đi với 'a' hoặc 'an'"],
+        ans: 2,
+        hint: "Định nghĩa Uncountable noun trong vở ghi.",
+        exp: "Danh từ không đếm được là danh từ không đếm được bằng số và không có dạng số nhiều."
+      },
+      {
+        id: 40, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn từ đúng: 'We don't have _____ time left. Hurry up!'",
+        options: ["many", "a few", "much", "three"],
+        ans: 2,
+        hint: "'time' (thời gian) là danh từ không đếm được.",
+        exp: "'Time' là danh từ không đếm được nên đi với 'much' (nhiều)."
+      },
+      {
+        id: 41, level: "Trung bình", type: "Lý thuyết",
+        q: "Điền vào chỗ trống: 'I buy _____ books for my brother.'",
+        options: ["some", "a little", "much", "an"],
+        ans: 0,
+        hint: "Câu khẳng định với danh từ đếm được số nhiều 'books'.",
+        exp: "'Some' được dùng trong câu khẳng định với cả danh từ đếm được và không đếm được."
+      },
+      {
+        id: 42, level: "Trung bình", type: "Lý thuyết",
+        q: "Trong ví dụ 'four people', từ 'people' là loại danh từ gì?",
+        options: ["Danh từ đếm được số nhiều", "Danh từ không đếm được", "Danh từ số ít", "Tính từ"],
+        ans: 0,
+        hint: "Có thể đếm 'four people' (4 người) bằng chữ số!",
+        exp: "'People' (người/mọi người) là danh từ đếm được số nhiều (từ 2 trở lên)."
+      },
+      {
+        id: 43, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn đáp án đúng: 'There is _____ sugar in my coffee.' (Có một chút đường trong cà phê của tôi)",
+        options: ["a few", "many", "a little", "two"],
+        ans: 2,
+        hint: "'sugar' (đường) là danh từ không đếm được.",
+        exp: "Dùng 'a little' (một ít, một chút) trước danh từ không đếm được 'sugar'."
+      },
+      {
+        id: 44, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn đáp án đúng: 'There are _____ students in the classroom.' (Có một vài học sinh trong lớp)",
+        options: ["a little", "much", "a few", "an"],
+        ans: 2,
+        hint: "'students' là danh từ đếm được số nhiều.",
+        exp: "Dùng 'a few' (một ít, một vài) trước danh từ đếm được số nhiều 'students'."
+      },
+      {
+        id: 45, level: "Trung bình", type: "Lý thuyết",
+        q: "Tại sao cụm từ 'a water' hoặc 'two milks' lại SAI ngữ pháp?",
+        options: ["Vì water và milk là chất lỏng, không đếm được", "Vì water và milk là tính từ", "Vì thiếu chữ 's' ở water", "Vì water là danh từ số nhiều"],
+        ans: 0,
+        hint: "Chất lỏng không đếm bằng số và không dùng trực tiếp với a/an.",
+        exp: "Water và milk là danh từ không đếm được nên không dùng với số đếm hoặc mạo từ 'a/an'."
+      },
+      {
+        id: 46, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn từ đúng: 'How _____ rice do you want?'",
+        options: ["many", "much", "a few", "some"],
+        ans: 1,
+        hint: "'rice' (gạo/cơm) là danh từ không đếm được.",
+        exp: "'Rice' là danh từ không đếm được nên dùng 'much' (How much rice...)."
+      },
+      {
+        id: 47, level: "Trung bình", type: "Lý thuyết",
+        q: "Chọn từ đúng: 'How _____ caves are there in Quang Binh?'",
+        options: ["much", "a little", "many", "some"],
+        ans: 2,
+        hint: "'caves' (các hang động) là danh từ đếm được số nhiều.",
+        exp: "'Caves' là danh từ đếm được số nhiều nên dùng 'many' (How many caves...)."
+      },
+      {
+        id: 48, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ nào dưới đây có thể điền vào CẢ HAI chỗ trống: 'I need ___ butter and ___ apples.'?",
+        options: ["many", "much", "some", "a few"],
+        ans: 2,
+        hint: "'butter' không đếm được, 'apples' đếm được số nhiều, và đây là câu khẳng định.",
+        exp: "'Some' dùng được cho cả danh từ không đếm được (butter) và danh từ đếm được (apples) trong câu khẳng định."
+      },
+      {
+        id: 49, level: "Trung bình", type: "Lý thuyết",
+        q: "Câu nào sau đây sử dụng từ định lượng ĐÚNG ngữ pháp?",
+        options: ["She has much friends.", "She has many money.", "She has a little juice.", "She has a few water."],
+        ans: 2,
+        hint: "Kiểm tra danh từ phía sau là đếm được hay không đếm được.",
+        exp: "'Juice' (nước ép) là chất lỏng không đếm được nên dùng 'a little juice' là hoàn toàn chính xác."
+      },
+      {
+        id: 50, level: "Trung bình", type: "Lý thuyết",
+        q: "Từ 'Chocolate' và 'Food' trong bài học được xếp vào nhóm nào?",
+        options: ["Danh từ không đếm được", "Danh từ đếm được số ít", "Danh từ đếm được số nhiều", "Tính từ chỉ mùi vị"],
